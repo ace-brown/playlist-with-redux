@@ -1,14 +1,18 @@
+import { useDispatch } from "react-redux";
 import { createRandomSong } from "../data";
 import { Button } from "@/components/ui/button";
+import { addSong } from "@/store";
 
 function SongPlaylist() {
+  const dispatch = useDispatch();
+
   // To Do:
   // Get list of songs
   const songPlaylist: string[] = [];
 
-  const handleSongAdd = (_song: string) => {
-    // To Do:
-    // Add song to list of songs
+  const handleSongAdd = (song: string) => {
+    const action = addSong(song);
+    dispatch(action);
   };
   const handleSongRemove = (_song: string) => {
     // To Do:
@@ -17,9 +21,16 @@ function SongPlaylist() {
 
   const renderedSongs = songPlaylist.map((song) => {
     return (
-      <li key={song} className="flex justify-between items-center py-2 border-b border-border">
+      <li
+        key={song}
+        className="flex justify-between items-center py-2 border-b border-border"
+      >
         <span>{song}</span>
-        <Button variant="destructive" size="sm" onClick={() => handleSongRemove(song)}>
+        <Button
+          variant="destructive"
+          size="sm"
+          onClick={() => handleSongRemove(song)}
+        >
           X
         </Button>
       </li>
