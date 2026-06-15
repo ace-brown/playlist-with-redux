@@ -12,6 +12,10 @@ const moviesSlice = createSlice({
       const index = state.indexOf(action.payload);
       state.splice(index, 1);
     },
+
+    reset() {
+      return [];
+    },
   },
 });
 
@@ -27,6 +31,10 @@ const songsSlice = createSlice({
       const index = state.indexOf(action.payload);
       state.splice(index, 1);
     },
+
+    reset() {
+      return [];
+    },
   },
 });
 
@@ -38,6 +46,6 @@ const store = configureStore({
 });
 
 export { store };
+export const { addMovie, removeMovie, reset } = moviesSlice.actions;
 export const { addSong, removeSong } = songsSlice.actions;
-export const { addMovie, removeMovie } = moviesSlice.actions;
 export type RootState = ReturnType<typeof store.getState>;

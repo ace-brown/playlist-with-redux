@@ -1,11 +1,15 @@
+import { useDispatch } from "react-redux";
 import MoviePlaylist from "./components/MoviePlaylist";
 import SongPlaylist from "./components/SongPlaylist";
-import "./index.css";
 import { Button } from "@/components/ui/button";
+import { reset } from "./store";
+import "./index.css";
 
 export default function App() {
+  const dispatch = useDispatch();
+
   const handleResetClick = () => {
-    //
+    dispatch(reset());
   };
 
   return (
