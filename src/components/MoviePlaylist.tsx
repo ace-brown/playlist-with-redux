@@ -1,25 +1,34 @@
 import { createRandomMovie } from "../data";
+import { useDispatch, useSelector } from "react-redux";
 import { Button } from "@/components/ui/button";
+import { addMovie, removeMovie, type RootState } from "@/store";
 
 function MoviePlaylist() {
-  // To Do:
-  // Get list of movies
-  const moviePlaylist: string[] = [];
+  const dispatch = useDispatch();
 
-  const handleMovieAdd = (_movie: string) => {
-    // To Do:
-    // Add movie to list of movies
+  const moviePlaylist: string[] = useSelector(
+    (state: RootState) => state.movies,
+  );
+
+  const handleMovieAdd = (movie: string) => {
+    dispatch(addMovie(movie));
   };
-  const handleMovieRemove = (_movie: string) => {
-    // To Do:
-    // Remove movie from list of movies
+  const handleMovieRemove = (movie: string) => {
+    dispatch(removeMovie(movie));
   };
 
   const renderedMovies = moviePlaylist.map((movie) => {
     return (
-      <li key={movie} className="flex justify-between items-center py-2 border-b border-border">
+      <li
+        key={movie}
+        className="flex justify-between items-center py-2 border-b border-border"
+      >
         <span>{movie}</span>
-        <Button variant="destructive" size="sm" onClick={() => handleMovieRemove(movie)}>
+        <Button
+          variant="destructive"
+          size="sm"
+          onClick={() => handleMovieRemove(movie)}
+        >
           X
         </Button>
       </li>
