@@ -1,22 +1,18 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { createRandomSong } from "../data";
 import { Button } from "@/components/ui/button";
-import { addSong } from "@/store";
+import { addSong, removeSong, type RootState } from "@/store";
 
 function SongPlaylist() {
   const dispatch = useDispatch();
 
-  // To Do:
-  // Get list of songs
-  const songPlaylist: string[] = [];
+  const songPlaylist = useSelector((state: RootState) => state.songs);
 
   const handleSongAdd = (song: string) => {
-    const action = addSong(song);
-    dispatch(action);
+    dispatch(addSong(song));
   };
-  const handleSongRemove = (_song: string) => {
-    // To Do:
-    // Remove song from list of songs
+  const handleSongRemove = (song: string) => {
+    dispatch(removeSong(song));
   };
 
   const renderedSongs = songPlaylist.map((song) => {
